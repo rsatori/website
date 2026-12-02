@@ -1,0 +1,58 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import Roll from "@/components/ui/Roll.astro";
+import { contact } from "@/config/contact";
+import { siteConfig } from "@/config/site";
+import { noOrphan } from "@/lib/format";
+import { outbound } from "@/lib/links";
+import { socialIcon } from "@/lib/socials";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Контакты" description={contact.lead}>
+  <section class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))]">
+    <h1 class="display display-xl max-w-[16ch]">
+      <span class="mask-line" style="--i:1"><span>{contact.title}</span></span>
+    </h1>
+  </section>
+
+  <section class="shell grid gap-[clamp(3rem,6vw,6rem)] pt-[clamp(3rem,6vw,5rem)] pb-[clamp(5rem,10vw,9rem)] lg:grid-cols-12">
+    <div class="rise lg:col-span-7" style="--i:3">
+      <p class="lead max-w-[46ch]">{noOrphan(contact.lead)}</p>
+      <a class="btn mt-10" href={siteConfig.whatsapp.href} {...outbound(siteConfig.whatsapp.href, "me noopener")}>
+        <Roll text="Написать в WhatsApp" />
+        <span class="btn-dot"><Icon name="arrow-up-right" class="size-4" /></span>
+      </a>
+    </div>
+
+    <aside class="rise lg:col-span-5" style="--i:4">
+      <p class="meta">Почта</p>
+      <a href={`mailto:${siteConfig.email}`} class="display display-md link-under mt-3 inline-block break-all">{siteConfig.email}</a>
+
+      <div class="mt-12">
+        <p class="flex items-baseline justify-between gap-3">
+          <span class="display display-sm">{contact.person.city}</span>
+          <time class="meta text-ink" data-clock={contact.person.timeZone} />
+        </p>
+        <address class="mt-3 not-italic text-ink-2">
+          <span class="block">{contact.person.country}</span>
+          <a href={siteConfig.whatsapp.href} class="link mt-2 inline-block" {...outbound(siteConfig.whatsapp.href, "me noopener")}>
+            {siteConfig.whatsapp.value}
+          </a>
+        </address>
+      </div>
+
+      <ul class="mt-10 flex flex-wrap gap-2">
+        {
+          siteConfig.socials.map((social) => (
+            <li>
+              <a href={social.href} class="social-icon" aria-label={social.label} {...outbound(social.href, "me noopener")}>
+                <Icon name={socialIcon(social.label)} class="size-5" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </section>
+</BaseLayout>

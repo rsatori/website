@@ -1,0 +1,25 @@
+---
+import Button from "@/components/ui/Button.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Страница не найдена"
+  description="Такой страницы нет: ссылка устарела или страница переехала."
+  noindex
+>
+  <section class="shell flex min-h-svh flex-col justify-end pt-(--header-h) pb-[clamp(3rem,8vw,7rem)]">
+    <h1 class="display display-xxl">
+      <span class="mask-line" style="--i:1"><span>Такой страницы нет.</span></span>
+    </h1>
+    <div class="rise mt-10 flex flex-wrap items-end justify-between gap-8" style="--i:4">
+      <p class="lead max-w-[34ch]">
+        Ссылка могла устареть. Проекты и заметки на месте&nbsp;— начните с&nbsp;главной.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <Button href="/" label="На главную" />
+        <Button href="/work/" label="К проектам" variant="ghost" arrow={false} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

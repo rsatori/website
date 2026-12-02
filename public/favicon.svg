@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 32 448 448" width="64" height="64" role="img" aria-label="rsatori">
+  <title>rsatori</title>
+  <circle cx="256" cy="256" r="216" fill="#0d0d0c"/>
+  <path fill="#f3f1ec" d="M 88 256 C 148 138 364 138 424 256 C 364 374 148 374 88 256 Z"/>
+  <circle cx="256" cy="256" r="62" fill="#0d0d0c"/>
+  <path fill="#ff4f1a" d="M 282 212 C 284 227 289 232 304 234 C 289 236 284 241 282 256 C 280 241 275 236 260 234 C 275 232 280 227 282 212 Z"/>
+</svg>

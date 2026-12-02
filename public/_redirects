@@ -1,0 +1,2 @@
+# Yandex checks the exact .html URL; serve it without the asset-layer redirect.
+/yandex_*.html  /yandex_:splat  200

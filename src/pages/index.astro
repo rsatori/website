@@ -1,0 +1,39 @@
+---
+import Hero from "@/components/home/Hero.astro";
+import Manifesto from "@/components/home/Manifesto.astro";
+import ServicesList from "@/components/home/ServicesList.astro";
+import SkillsMarquee from "@/components/home/SkillsMarquee.astro";
+import WorkStack from "@/components/home/WorkStack.astro";
+import EntryCard from "@/components/notes/EntryCard.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import { notesBlock, selectedWork } from "@/config/home";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getNotes } from "@/lib/notes";
+import { featuredWork, getWork } from "@/lib/work";
+
+const work = await getWork();
+const featured = featuredWork(work).slice(0, selectedWork.limit);
+const entries = (await getNotes()).slice(0, 3);
+---
+
+<BaseLayout>
+  <Hero work={work} />
+  <WorkStack work={featured} total={work.length} />
+  <Manifesto />
+  <ServicesList />
+  <SkillsMarquee />
+  {
+    entries.length > 0 && (
+      <section class="section pt-0" aria-labelledby="notes-title">
+        <div class="shell">
+          <SectionHead id="notes-title" title={notesBlock.title} link={notesBlock.link} />
+          <div class="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {entries.map((entry, index) => (
+              <EntryCard entry={entry} class={index === 2 ? "sm:max-lg:hidden" : undefined} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

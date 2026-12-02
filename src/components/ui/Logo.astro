@@ -1,0 +1,49 @@
+---
+import { siteConfig } from "@/config/site";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={["logo", className]}>
+  <svg class="logo-mark" viewBox="32 32 448 448" aria-hidden="true" focusable="false">
+    <path
+      fill="currentColor"
+      fill-rule="evenodd"
+      d="M 256 40 A 216 216 0 1 0 256 472 A 216 216 0 1 0 256 40 Z M 88 256 C 148 138 364 138 424 256 C 364 374 148 374 88 256 Z"
+    />
+    <circle cx="256" cy="256" r="62" fill="currentColor" />
+    <path
+      fill="var(--signal)"
+      d="M 282 212 C 284 227 289 232 304 234 C 289 236 284 241 282 256 C 280 241 275 236 260 234 C 275 232 280 227 282 212 Z"
+    />
+  </svg>
+  <span class="logo-word">{siteConfig.name.toLowerCase()}</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  /* The eye is a cutout, so the disc and the pupil follow the text colour. */
+  .logo-mark {
+    width: 1.05em;
+    height: 1.05em;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+
+  :where(a):hover .logo-mark {
+    transform: rotate(-6deg) scale(1.04);
+  }
+</style>

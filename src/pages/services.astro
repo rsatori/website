@@ -1,0 +1,184 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import { services } from "@/config/services";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { noOrphan, pad } from "@/lib/format";
+
+---
+
+<BaseLayout
+  title="Как собирается продукт"
+  description="Пять направлений: боты и мессенджеры, бэкенд и базы данных, ИИ-интеграция, веб-разработка, инфраструктура. Watson как пример."
+>
+  <section class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))] pb-[clamp(3rem,6vw,6rem)]">
+    <h1 class="display display-xxl">
+      <span class="mask-line" style="--i:1"><span>Как собирается продукт</span></span>
+    </h1>
+    <div class="rise mt-10 grid gap-8 lg:grid-cols-12" style="--i:3">
+      <p class="lead max-w-[44ch] lg:col-span-6">
+        Собираю продукты целиком: от сценария в мессенджере до сервера, на котором он живёт. Пять направлений ниже — слои одной системы. Обычно они идут в этом порядке: сценарий, данные, модель, интерфейс, запуск.
+      </p>
+      <nav aria-label="Разделы" class="lg:col-span-6 lg:justify-self-end">
+        <ul class="flex flex-wrap gap-2 lg:justify-end">
+          {
+            services.map((service) => (
+              <li>
+                <a href={`#${service.key}`} class="chip transition-colors hover:bg-ink hover:text-paper">
+                  {service.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  {
+    services.map((service, index) => (
+      <section id={service.key} class="service shell" aria-labelledby={`${service.key}-title`}>
+        <div class="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <span class="meta">
+              {pad(index + 1)} / {pad(services.length)}
+            </span>
+            <h2 id={`${service.key}-title`} class="display display-lg mt-4">
+              {service.title}
+            </h2>
+          </div>
+          <p class="lead max-w-[48ch] lg:col-span-6">{noOrphan(service.description)}</p>
+        </div>
+
+        <div class="media reveal-img service-media mt-[clamp(2rem,4vw,3.5rem)]">
+          <Image
+            src={service.image}
+            alt={service.imageAlt}
+            widths={[800, 1400, 2000]}
+            sizes="(min-width: 110rem) 105rem, 100vw"
+            class="zoom-img"
+          />
+        </div>
+
+        <div class="mt-[clamp(1.5rem,3vw,2.5rem)]">
+          <h3 class="meta">Что входит</h3>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {service.deliverables.map((deliverable) => (
+              <li class="chip h-10 px-4 text-[0.95rem]">{deliverable}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="shell mt-[clamp(6rem,12vw,11rem)]" aria-labelledby="why-title">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <h2 id="why-title" class="display display-lg lg:col-span-5">Почему целиком</h2>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <p class="lead">
+          До Watson делал телеграм-бота для заведения, бота для трейдинга, скрапер PDF-меню, смену голоса в реальном времени и пульт для Linux с телефона. Разные задачи, но подход один: собрать систему целиком и проверить, что части сходятся.
+        </p>
+        <p class="mt-6 text-ink-2">
+          Продукт ломается на стыках: сценарий обещает одно, база хранит другое, интерфейс показывает третье. Когда все слои делает один человек, расхождения видны раньше, пока не дошли до продакшена. Поэтому я не делю работу на «моё» и «не моё».
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell section" aria-labelledby="watson-title">
+    <a
+      class="watson-row group"
+      href="/work/watson/"
+    >
+      <span class="meta">Пример</span>
+      <span id="watson-title" class="display display-lg">Watson</span>
+      <span class="text-mute max-w-[44ch]">
+        Все пять слоёв в одном продукте: ИИ-менеджер для WhatsApp, CRM, бэкенд, кабинет и деплой.
+      </span>
+      <span class="arrow-circle watson-arrow" aria-hidden="true">
+        <Icon name="arrow-right" class="size-5" />
+      </span>
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .service + .service {
+    margin-top: clamp(6rem, 12vw, 11rem);
+  }
+
+  .service {
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .service-media {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 48rem) {
+    .service-media {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  .watson-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding-block: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.5s var(--ease-out-expo);
+  }
+
+  .watson-row .meta {
+    grid-column: 1;
+  }
+
+  .watson-row .display {
+    grid-column: 1;
+  }
+
+  .watson-row .text-mute {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .watson-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+
+  @media (min-width: 64rem) {
+    .watson-row {
+      grid-template-columns: 4rem minmax(16rem, max-content) minmax(0, 1fr) auto;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .watson-row .meta,
+    .watson-row .display,
+    .watson-row .text-mute {
+      grid-column: auto;
+      grid-row: 1;
+    }
+
+    .watson-arrow {
+      grid-column: 4;
+      grid-row: 1;
+    }
+  }
+
+  .watson-row:hover {
+    padding-inline: 0.75rem;
+  }
+
+  .watson-row:hover .watson-arrow {
+    background: var(--signal);
+    color: #0d0d0c;
+    box-shadow: none;
+    transform: translateX(0.3rem);
+  }
+</style>

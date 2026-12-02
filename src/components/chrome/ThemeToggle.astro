@@ -1,0 +1,114 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  aria-label="Переключить тему"
+  title="Переключить тему"
+>
+  <span class="theme-icon" data-theme-icon="moon">
+    <Icon name="moon" class="size-[1.15rem]" />
+  </span>
+  <span class="theme-icon" data-theme-icon="sun" hidden>
+    <Icon name="sun" class="size-[1.15rem]" />
+  </span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.35);
+    color: currentColor;
+    visibility: hidden;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .theme-toggle[data-theme-ready] {
+    visibility: visible;
+  }
+
+  .theme-toggle:hover {
+    background: var(--fg);
+    color: var(--bg);
+    box-shadow: none;
+  }
+
+  .theme-icon {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .theme-icon[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+
+  if (button && CSS.supports?.("color", "light-dark(#fff, #000)")) {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const icons = Array.from(button.querySelectorAll<HTMLElement>("[data-theme-icon]"));
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    let memory: "light" | "dark" | null = null;
+
+    const read = () => {
+      try {
+        const value = localStorage.getItem("theme");
+        if (value === "light" || value === "dark") return value;
+      } catch {}
+      return memory;
+    };
+
+    const write = (value: "light" | "dark" | null) => {
+      memory = value;
+      try {
+        if (value) localStorage.setItem("theme", value);
+        else localStorage.removeItem("theme");
+      } catch {}
+    };
+
+    const resolved = () => read() ?? (system.matches ? "dark" : "light");
+
+    const apply = () => {
+      const stored = read();
+      const theme = stored ?? (system.matches ? "dark" : "light");
+      if (meta) meta.content = stored ?? "light dark";
+      if (themeColor) themeColor.content = theme === "dark" ? "#131311" : "#f3f1ec";
+      for (const icon of icons) {
+        icon.hidden = icon.dataset.themeIcon !== (theme === "dark" ? "sun" : "moon");
+      }
+      const action = theme === "dark" ? "светлую" : "тёмную";
+      button.setAttribute("aria-label", `Включить ${action} тему`);
+      button.title = `Включить ${action} тему`;
+      button.dataset.themeReady = "";
+      document.dispatchEvent(new CustomEvent("themechange", { detail: theme }));
+    };
+
+    button.addEventListener("click", () => {
+      const theme = resolved() === "dark" ? "light" : "dark";
+      const systemTheme = system.matches ? "dark" : "light";
+      write(theme === systemTheme ? null : theme);
+      apply();
+    });
+
+    system.addEventListener("change", apply);
+    window.addEventListener("storage", (event) => {
+      if (event.key === "theme") apply();
+    });
+
+    apply();
+  }
+</script>

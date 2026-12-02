@@ -1,0 +1,178 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import Roll from "@/components/ui/Roll.astro";
+import { about } from "@/config/about";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { noOrphan } from "@/lib/format";
+import { outbound } from "@/lib/links";
+import portrait from "@/assets/about/portrait.jpg";
+
+const skills = about.skills.flatMap((group) => group.items.map((item) => ({ ...item, label: group.label })));
+---
+
+<BaseLayout title="Обо мне" description={about.lead} image={portrait} imageAlt={about.photos.main.alt}>
+  <section class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))]">
+    <h1 class="display display-xl max-w-[24ch]">
+      <span class="mask-line" style="--i:1"><span>{about.title}</span></span>
+    </h1>
+    <p class="lead rise mt-10 max-w-[52ch]" style="--i:4">{noOrphan(about.lead)}</p>
+  </section>
+
+  <section class="shell section grid gap-12 lg:grid-cols-12" aria-label="Обо мне">
+    <div class="lg:col-span-5">
+      <div class="media reveal-img aspect-4/5 rounded-(--radius)">
+        <Image src={portrait} alt={about.photos.main.alt} widths={[600, 1000, 1400]} sizes="(min-width: 64rem) 40vw, 100vw" loading="eager" />
+      </div>
+    </div>
+    <div class="flex flex-col justify-between gap-12 lg:col-span-6 lg:col-start-7">
+      <div class="grid gap-6">
+        {about.story.map((paragraph) => <p class="display display-sm reveal leading-[1.12] font-semibold">{noOrphan(paragraph)}</p>)}
+      </div>
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-10">
+        {
+          about.figures.map((figure) => (
+            <div class="reveal flex flex-col">
+              <dt class="meta">{figure.label}</dt>
+              <dd class="display display-lg mt-auto pt-3">
+                <span data-count={figure.value}>{figure.value}</span>
+                {figure.suffix}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="shell" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="display display-lg reveal">Скилы</h2>
+    <ul class="logos mt-10">
+      {
+        skills.map((skill) => (
+          <li class="logo-cell skill-cell reveal">
+            <Icon name={skill.icon} class={skill.iconClass ?? "size-6"} />
+            <span class="skill-name display">{skill.name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="shell section" aria-labelledby="path-title">
+    <h2 id="path-title" class="display display-lg reveal">Путь</h2>
+    <ul class="mt-12 border-t border-line">
+      {
+        about.path.map((row) => (
+          <li class="award reveal">
+            <span class="award-name display text-[clamp(1.2rem,0.95rem+0.8vw,1.75rem)]">{row.role}</span>
+            <span class="award-body text-ink-2">{row.text}</span>
+            <span class="award-project font-medium">{row.place}</span>
+            <span class="award-year meta text-right">{row.period}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="now" aria-labelledby="now-title">
+    <div class="shell grid items-end gap-10 py-[clamp(4rem,8vw,8rem)] lg:grid-cols-12">
+      <h2 id="now-title" class="display display-xl lg:col-span-7">{about.watson.title}</h2>
+      <div class="lg:col-span-5">
+        <p class="text-lg">{noOrphan(about.watson.text)}</p>
+        <a class="btn mt-8" href={about.watson.href} {...outbound(about.watson.href, "me noopener")}>
+          <Roll text={about.watson.label} />
+          <span class="btn-dot bg-paper! text-ink!"><Icon name="arrow-up-right" class="size-4" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .award {
+    display: grid;
+    grid-template:
+      "name year" auto
+      "body body" auto
+      "project project" auto / 1fr auto;
+    gap: 0.25rem 2rem;
+    align-items: baseline;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .award-name {
+    grid-area: name;
+  }
+
+  .award-body {
+    grid-area: body;
+  }
+
+  .award-project {
+    grid-area: project;
+  }
+
+  .award-year {
+    grid-area: year;
+  }
+
+  @media (min-width: 64rem) {
+    .award {
+      grid-template: "name body project year" auto / 1.3fr 1fr 1fr 5rem;
+    }
+  }
+
+  .logos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .logos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .logos {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .logo-cell {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+
+  .skill-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem;
+    color: var(--ink);
+  }
+
+  .skill-name {
+    font-size: clamp(1rem, 0.92rem + 0.3vw, 1.2rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .now {
+    background: var(--signal);
+    color: #0d0d0c;
+  }
+
+  .now .btn {
+    background: #0d0d0c;
+    color: #f3f1ec;
+  }
+</style>

@@ -1,0 +1,16 @@
+{
+  "name": "rsatori-web",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "rsatori.com", "custom_domain": true }
+  ],
+  "build": {
+    "command": "bun run build",
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}

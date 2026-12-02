@@ -1,0 +1,24 @@
+# rsatori
+
+> Руслан, разработчик из Актобе. Собираю продукты целиком: боты и мессенджеры, бэкенд на Go, ИИ-интеграция, кабинет и сервер. Watson — пример такого продукта.
+
+## Основное
+
+- [Главная](https://rsatori.com/): кто я и что делаю.
+- [Проекты](https://rsatori.com/work/): Watson — ИИ-менеджер и CRM для WhatsApp.
+- [Процесс](https://rsatori.com/services/): пять направлений работы и почему продукт собирается целиком.
+- [Обо мне](https://rsatori.com/about/): учёба, проекты, текущий фокус.
+- [Заметки](https://rsatori.com/notes/): короткие записи о разработке.
+- [Контакты](https://rsatori.com/contact/): почта, WhatsApp и соцсети.
+- [RSS](https://rsatori.com/rss.xml): лента заметок.
+
+## Проект Watson
+
+- [Кейс Watson](https://rsatori.com/work/watson/): устройство продукта, ИИ-менеджер, CRM, заказы, брони и деплой.
+- [Сайт Watson](https://watson.rsatori.com): сам продукт.
+
+## Служебное
+
+- [Sitemap](https://rsatori.com/sitemap-index.xml)
+- [Политика конфиденциальности](https://rsatori.com/legal/privacy/)
+- [Условия использования](https://rsatori.com/legal/terms/)

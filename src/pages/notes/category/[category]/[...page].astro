@@ -1,0 +1,44 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import EntryGrid from "@/components/notes/EntryGrid.astro";
+import NotesHeader from "@/components/notes/NotesHeader.astro";
+import Pagination from "@/components/notes/Pagination.astro";
+import { notesCategories, notesCategoryKeys, notesPageSize } from "@/config/notes";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getNotes, notesCategoryHref } from "@/lib/notes";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const entries = await getNotes();
+  return notesCategoryKeys.flatMap((category) =>
+    paginate(
+      entries.filter((entry) => entry.data.category === category),
+      { params: { category }, props: { category }, pageSize: notesPageSize },
+    ),
+  );
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page, category } = Astro.props as Props;
+const { label, description } = notesCategories[category];
+---
+
+<BaseLayout title={page.currentPage === 1 ? label : `${label}, стр. ${page.currentPage}`} description={description} prevUrl={page.url.prev} nextUrl={page.url.next}>
+  <NotesHeader title={label} lead={description} current={category} />
+  <div class="shell pb-[clamp(5rem,10vw,10rem)]">
+    {
+      page.data.length > 0 ? (
+        <EntryGrid entries={page.data} />
+      ) : (
+        <p class="lead">
+          В категории «{label}» пока пусто.{" "}
+          <a href="/notes/" class="link-under text-ink">
+            Все заметки
+          </a>
+          .
+        </p>
+      )
+    }
+    <Pagination current={page.currentPage} last={page.lastPage} base={notesCategoryHref(category)} />
+  </div>
+</BaseLayout>

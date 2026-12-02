@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import EntryGrid from "@/components/notes/EntryGrid.astro";
+import NotesHeader from "@/components/notes/NotesHeader.astro";
+import Pagination from "@/components/notes/Pagination.astro";
+import { notesPageSize } from "@/config/notes";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getNotes } from "@/lib/notes";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const entries = await getNotes();
+  const lead = entries.find((entry) => entry.data.featured) ?? entries[0];
+  const ordered = lead ? [lead, ...entries.filter((entry) => entry !== lead)] : entries;
+  return paginate(ordered, { pageSize: notesPageSize });
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props as Props;
+const first = page.currentPage === 1;
+const title = "Заметки";
+const lead = "Заметки о коде, ясности и технологиях. Без расписания и редакции - пишу, когда есть что сказать.";
+---
+
+<BaseLayout title={first ? title : `${title}, стр. ${page.currentPage}`} description={lead} prevUrl={page.url.prev} nextUrl={page.url.next}>
+  <NotesHeader title={title} lead={lead} />
+  <div class="shell pb-[clamp(5rem,10vw,10rem)]">
+    <EntryGrid entries={page.data} lead={first} />
+    {page.data.length === 0 && <p class="lead">Пока ничего не опубликовано.</p>}
+    <Pagination current={page.currentPage} last={page.lastPage} base="/notes/" />
+  </div>
+</BaseLayout>
