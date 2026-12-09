@@ -19,7 +19,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page } = Astro.props as Props;
 const first = page.currentPage === 1;
 const title = "Заметки";
-const lead = "Заметки о коде, ясности и технологиях. Без расписания и редакции - пишу, когда есть что сказать.";
+const lead = "Заметки о коде, ясности и технологиях. Без расписания и редакции. Пишу, когда есть что сказать.";
 ---
 
 <BaseLayout title={first ? title : `${title}, стр. ${page.currentPage}`} description={lead} prevUrl={page.url.prev} nextUrl={page.url.next}>

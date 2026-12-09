@@ -4,7 +4,7 @@ export const hero = {
   /** The line that ends in the capsule of cycling process images. */
   capsuleLine: 1,
   intro:
-    "Руслан, разработчик из Актобе. Боты, бэкенд на Go, ИИ, кабинет и сервер. Watson — пример такого продукта.",
+    "Руслан, разработчик из Актобе. Боты, бэкенд на Go, ИИ, кабинет и сервер. Например, Watson.",
 };
 
 export const selectedWork = {
